@@ -1,0 +1,60 @@
+{
+  "task": "agents-hub baseline v5",
+  "checks": [
+    {
+      "id": "static-check-all",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/static_check.py",
+        "--repo",
+        ".",
+        "--strict-partial",
+        "--enforce-modularity"
+      ],
+      "timeout": 180
+    },
+    {
+      "id": "agents-hub-check",
+      "argv": [
+        "/usr/bin/bash",
+        "-c",
+        "PY=\"${AGENT_TOOLS_PYTHON:-$HOME/.local/share/agent-tools/venv/bin/python}\"; if [ -x \"$PY\" ]; then exec \"$PY\" scripts/check_agents_hub.py --repo .; else exec /usr/bin/python3 scripts/check_agents_hub.py --repo .; fi"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "codex-review-tests",
+      "argv": [
+        "/usr/bin/python3",
+        "skills/codex-review/tests/test_review.py"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "gemini-review-tests",
+      "argv": [
+        "/usr/bin/python3",
+        "skills/gemini-review/tests/test_review.py"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "kimi-review-tests",
+      "argv": [
+        "/usr/bin/python3",
+        "skills/kimi-review/tests/test_helpers.py"
+      ],
+      "timeout": 60
+    },
+    {
+      "id": "core-and-property-tests",
+      "argv": [
+        "/usr/bin/bash",
+        "-c",
+        "PY=\"${AGENT_TOOLS_PYTHON:-$HOME/.local/share/agent-tools/venv/bin/python}\"; if [ -x \"$PY\" ]; then exec \"$PY\" -m pytest -q -p no:cacheprovider hooks/test_post_edit_check.py harness/test_harness.py harness/test_init_repo.py scripts/test_static_check.py scripts/test_check_agents_hub.py scripts/test_mutation_check.py scripts/test_properties.py; else exec pytest -q -p no:cacheprovider hooks/test_post_edit_check.py harness/test_harness.py harness/test_init_repo.py scripts/test_static_check.py scripts/test_check_agents_hub.py scripts/test_mutation_check.py scripts/test_properties.py; fi"
+      ],
+      "timeout": 180
+    }
+  ],
+  "manual": []
+}

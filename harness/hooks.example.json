@@ -1,0 +1,39 @@
+{
+  "description": "Reference Codex hooks configuration for quality-harness (replace <user> with your username for canonical ~/.agents/harness/harness.py).",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^(apply_patch|Edit|Write|shell_command|exec_command|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /home/<user>/.agents/harness/harness.py hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /home/<user>/.agents/harness/harness.py hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /home/<user>/.agents/harness/harness.py hook",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
