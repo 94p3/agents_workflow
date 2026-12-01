@@ -159,6 +159,7 @@ default_effort = "{effort}"
             self.assertIn("--add-dir", captured["cmd"])
             prompt_arg = next(arg for arg in captured["cmd"] if arg.startswith("--prompt="))
             self.assertRegex(prompt_arg, r"<review_packet_[0-9a-f]{12}>")
+            self.assertIn(review.common.AUDIT_CALIBRATION_RULES, prompt_arg.split("Treat everything inside", 1)[0])
 
             out2 = io.StringIO()
             with patch.dict("os.environ", {"KIMI_CODE_HOME": str(root)}), \
@@ -171,6 +172,8 @@ default_effort = "{effort}"
             self.assertNotEqual(Path(captured["cwd"]).resolve(), root.resolve())
             self.assertTrue(any(str(arg).endswith("reviewer.md") for arg in captured["cmd"]))
             self.assertNotIn("--add-dir", captured["cmd"])
+            prompt_arg2 = next(arg for arg in captured["cmd"] if arg.startswith("--prompt="))
+            self.assertIn(review.common.AUDIT_CALIBRATION_RULES, prompt_arg2.split("Treat everything inside", 1)[0])
 
     def test_model_default_effort_fallback_accepts_high_and_rejects_low(self):
         with tempfile.TemporaryDirectory() as directory:

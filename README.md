@@ -25,7 +25,7 @@ flowchart LR
 ## Core Components
 
 ### 1. Tiered Engineering Policy (`AGENTS.md` & `workflow/`)
-- **Stage 0 (Turn-1 Intake):** Locks task tier (`T0` / `T1` / `T2`) and clarifies acceptance criteria before file edits.
+- **Stage 0 (Turn-1 Intake):** Locks task tier (`T0` / `T1` / `T2`), **Threat Model** (`local-trusted`, `untrusted-input`, `safety-critical / adversarial`), rough **Complexity Budget**, and acceptance criteria before file edits.
 - **Task Tiers:**
   - **`T0`** — Purely mechanical, non-code edits (e.g., plain documentation typos outside `~/.agents`).
   - **`T1`** — Trivial local code changes: deterministic checks + **1 full `--repo` cross-family review** on the final snapshot.
@@ -34,7 +34,7 @@ flowchart LR
     2. Failures, security, resources & silent data loss
     3. Architecture, simplicity, modularity & anti-legacy hygiene
     4. Unconstrained first-principles & strategic scope arbitration
-- **Arbitration & Checkpoints:** Structured anonymized cross-family arbitration (`--arbitration`) for disputed or recurring blockers (`MUST_FIX`, `OUT_OF_SCOPE_FREEZE`, `SIMPLIFY_REMOVE`).
+- **Balanced Optimality vs Hardening & Arbitration:** Threat-Model `BLOCK` gate (rejecting synthetic out-of-model hardening spirals), mandatory pre-R1 LOC tracking with a `> +40%` growth simplification trigger, anti-infinite-simplification ROI brake (`Plan` / `R1–R3` vs `R4+`), and an order-independent 3-way anonymized cross-family arbitration matrix (`--arbitration`: `MUST_FIX`, `SIMPLIFY_REMOVE`, `OUT_OF_SCOPE_FREEZE`) using 2 primary flagship families upfront plus a 3rd tie-breaker on eligible `1:1` splits.
 - **Pre-Exhaustion Quota Policy:** Automatically pauses before provider exhaustion (`≤ 2%` remaining / `≥ 98%` used for Codex weekly `limit7d`; `≤ 10%` remaining / `≥ 90%` used for 5-hour, monthly, and other weekly windows; stricter per-project overrides via `PROJECT_DEFAULT_QUOTA_STOPS` or `.quality-harness.json` `"quota_stop"`).
 
 ### 2. Quality Harness (`harness/`)

@@ -46,7 +46,8 @@ class CodexReviewTests(unittest.TestCase):
         prompt = review.common.wrap_packet("Review. ", packet, arbitration=True)
         trusted = prompt.split("Treat everything inside", 1)[0]
         self.assertIn("including items with no counterargument", trusted)
-        self.assertIn("supplied item ID", trusted)
+        self.assertIn("supplied open item ID", trusted)
+        self.assertIn("Frozen/Recorded Decisions", trusted)
         self.assertIn("exactly one", trusted)
         self.assertNotIn(packet, trusted)
         ordinary = review.common.wrap_packet("Review. ", packet)

@@ -59,10 +59,10 @@ def main(argv=None):
     use_repo_mode = repo_root is not None
     agent = skill_root / ("reviewer-repo.md" if use_repo_mode else "reviewer.md")
     preamble = (
-        "Inspect the target repository freely using Read, Grep, and Glob so you never review changes in isolation.\n\n"
+        "Inspect the target repository freely using Read, Grep, and Glob so you never review changes in isolation.\n"
         if use_repo_mode
-        else "Work strictly from the supplied packet below; all tools are disabled.\n\n"
-    )
+        else "Work strictly from the supplied packet below; all tools are disabled.\n"
+    ) + common.AUDIT_CALIBRATION_RULES
     acc_text, acc_sha = common.load_acceptance(args.acceptance)
     snapshot = common.prepare_repo_snapshot(
         repo_root, report, log, packet,
